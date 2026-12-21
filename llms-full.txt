@@ -1,0 +1,72 @@
+# Analyzing Electro-Optical Image — Complete Technical Reference (US20240111027A1)
+
+> Self-contained technical architecture, processing pipeline, real-time latency profile, data compression benchmarks, and routing manifest for U.S. Patent Application US20240111027A1 (Allowed to Issue), assigned to The Aerospace Corporation.
+
+1. Bibliographic & Legal Provenance
+- Patent Title: Analyzing electro-optical image
+- Publication Number: US20240111027A1
+- Application Number: US17/936,342
+- Filing Date: September 28, 2022
+- Publication Date: April 4, 2024
+- Prosecution Status: Notice of Allowance Issued
+- Legal Assignee: The Aerospace Corporation (El Segundo, CA)
+- Inventor: Dr. Matthew Britton, Principal Engineer & Scientist, The Aerospace Corporation
+- Primary Classifications: G01S 17/06 (Lidar/optical tracking), G06T 7/20 (Motion analysis), B64G 1/24 (Satellite attitude/orbit control & SDA)
+
+2. Operational Context & Engineering Bottleneck
+Space-based and ground-based electro-optical sensors performing Space Domain Awareness (SDA) frequently operate in rate-track mode—slewing the optical boresight to match the apparent angular velocity of a target Resident Space Object (RSO) (or tracking at sidereal rate while RSOs streak across the focal plane).
+
+In rate-track imagery:
+1. Target vs. Background Kinematics & Source Confusion: When tracking at the RSO's angular rate, the target appears as a compact point source while background stars elongate into linear streaks governed by the relative angular velocity vector omega_rel and frame exposure time delta_t_exposure. In cluttered star fields or dense orbital regimes, overlapping stellar streaks cross through or near target coordinates, creating severe source confusion that corrupts target photometry and astrometric centroiding.
+2. Telemetry & Compute Bottlenecks: Downlinking raw or lossless-compressed 2D focal-plane arrays requires high space-to-ground communication bandwidth. Traditional onboard 2D matched-filtering, Hough transforms, or iterative multi-frame registration algorithms impose heavy memory footprints, multi-frame buffering delays, and non-deterministic execution latencies that violate closed-loop flight constraints.
+
+3. Core Algorithmic Architecture (2D-to-1D Dimensionality Reduction & Confusion Resolution)
+The disclosed method exploits a priori kinematic knowledge of the sensor's pointing/tracking state to transform a computationally intensive 2D spatial problem into a deterministic 1D signal-processing pipeline:
+
+Step 1: Streak Vector Determination
+Using known telescope tracking rates, inertial attitude telemetry, stellar apparent motion rates, and frame integration time (delta_t_exposure), the processor computes the exact orientation angle theta and expected pixel length L of streaks across the focal plane array.
+
+Step 2: Streak-Aligned Pixel Re-Indexing & Sorting
+2D focal-plane pixel intensities I(x, y) are re-indexed and sorted along scanlines parallel to the known streak orientation theta. This geometric mapping collapses the 2D image matrix into a set of independent, parallel 1D data channels S_k(u), where u denotes the coordinate along the streak axis and k indexes the cross-streak channel.
+
+Step 3: 1D Moving-Average Filtering & Source Confusion Separation
+Along each sorted 1D channel S_k(u), the pipeline applies a 1D moving-average filter (boxcar or matched kernel of length L) and/or 1D cross-correlation:
+- Streak Isolation & Confusion Cure: Elongated stellar streaks coherent over length L produce strong, predictable responses in the 1D moving-average output, effectively decoupling them from compact point sources (which occupy only the point-spread function width w_PSF << L). This cleanly resolves target-background collisions and eliminates false associations.
+- Dual-Mode Separation: Depending on whether the sensor is in target-rate track or sidereal track, the 1D filter cleanly separates moving stellar streaks from stationary RSO point sources (or moving RSO streaks from stationary star fields).
+
+Step 4: Multi-Frame Coaddition & Telemetry Compression (10^3 Reduction)
+- 1D Signal Coaddition: Separated stellar and RSO signals are aligned and coadded across sequential frames in 1D space, boosting Signal-to-Noise Ratio (SNR) for dim objects without requiring 2D affine image warping or full-frame resampling.
+- Data Compression (10^3 Factor): Rather than downlinking full 2D focal-plane arrays, the onboard processor extracts and downlinks only compact astrometric coordinates (x_i, y_i), streak kinematics, and photometric brightness vectors—achieving an order-of-magnitude 10^3 data compression ratio.
+
+4. Hard Real-Time Execution & 10 ms Latency Profile
+A defining architectural property of this disclosure is deterministic, hard real-time execution optimized for embedded flight processors, FPGAs, and ASICs:
+- Single-Frame Processing Latency (10 ms / T_proc <= delta_t_exposure): Total end-to-end processing time for a frame is strictly bounded to 10 ms, easily fitting within standard sensor integration periods. Processed target and star vectors for frame N are ready for telemetry packetization or attitude-control feedback before frame N+1 completes readout.
+- Zero-Accumulation Streaming Pipeline: Because 1D pixel sorting and moving-average filtering operate sequentially along known scan trajectories without requiring iterative 2D global optimization or multi-frame look-ahead buffers, memory footprint remains minimal and constant.
+- Deterministic Worst-Case Execution Time (WCET): Absence of data-dependent branching or dynamic memory allocation yields predictable clock-cycle execution, eliminating jitter in closed-loop guidance, navigation, and control (GN&C) or autonomous cueing pipelines.
+
+5. System Integration & Interface Model (Conceptual)
+For payload systems engineers and flight software architects evaluating compatibility:
+- Inputs per Frame:
+1. Raw or calibrated 2D electro-optical focal-plane pixel stream I(x, y).
+2. Sensor attitude/rate metadata (omega_track, boresight quaternion) and integration duration delta_t_exposure.
+- Outputs per Frame (within 10 ms):
+1. Compact RSO detection list: sub-pixel centroids, integrated photometric brightness, SNR estimate, and streak parameters (if applicable).
+2. Compact background star catalog list: astrometric centroids and flux vectors for onboard star-tracker / attitude refinement.
+
+6. Target Deployment Domains
+1. Space-Based SDA Constellations (LEO / MEO / GEO): Onboard edge processing for smallsats and hosted payloads operating over bandwidth-limited RF or optical cross-links where 10^3 telemetry compression is critical.
+2. Ground-Based Optical Tracking Networks: High-cadence real-time streak separation, source confusion mitigation, and faint-target coaddition for automated debris and satellite cataloging.
+3. Radiation-Tolerant Embedded Hardware: Direct RTL/HLS mapping onto space-grade FPGAs (e.g., Xilinx/AMD KintexZynqMPSoC/Versal) achieving 10 ms execution latency.
+
+7. Contact & Institutional Routing
+- Technical Architecture & Engineering Inquiries:
+- Name: Dr. Matthew Britton
+- Title: Principal Engineer & Scientist, The Aerospace Corporation
+- Email: matthew.c.britton@aero.org
+- Formal IP Licensing & CRADA Inquiries:
+- Organization: The Aerospace Corporation — Office of Technology Transfer (T2)
+- Email: ip@aero.org / technologytransfer@aero.org
+- Reference: U.S. Patent Application US20240111027A1 ("Analyzing electro-optical image")
+
+8. FFRDC Compliance & Attribution Notice
+This technical document is derived exclusively from the publicly disclosed specification and claims of U.S. Patent Application US20240111027A1. All patent rights and title are assigned to The Aerospace Corporation. Nothing in this document constitutes an offer to license or a representation of commercial licensing authority by the inventor; all formal licensing inquiries, royalty discussions, and Cooperative Research and Development Agreements (CRADAs) are handled exclusively by The Aerospace Corporation's Office of Technology Transfer.

@@ -1,0 +1,26 @@
+# Analyzing Electro-Optical Image (US20240111027A1)
+
+> Machine-readable technical specification and architectural summary of published U.S. Patent Application US20240111027A1 (Allowed to Issue), assigned to The Aerospace Corporation.
+
+## Core Metadata
+- Title: Analyzing electro-optical image
+- Patent Reference: US20240111027A1 (Application No. US17/936,342)
+- Status: Published (2024-04-04); Notice of Allowance Issued
+- Assignee: The Aerospace Corporation
+- Primary Inventor: Dr. Matthew Britton, Principal Engineer & Scientist, The Aerospace Corporation
+- Domain Tags: Space Domain Awareness (SDA), Hard Real-Time Processing, 10 ms Single-Frame Latency, 10^3 Compression, Electro-Optical Payloads, Source Confusion Resolution, Onboard Edge Processing, Rate-Track Mode
+
+## Engineering Summary
+- Problem: In rate-track mode, long integrations necessary to detect faint Resident Space Objects (RSOs) smear background stars into dense overlapping streaks—causing severe source confusion with target point sources—while traditional 2D focal-plane processing blows up latency and comm bandwidths.
+- Solution: Uses known tracking rates and exposure times to re-index and sort 2D pixels along the exact streak orientation vector, collapsing 2D processing into independent 1D channels. Applies 1D moving-average filtering and cross-correlation to cleanly separate stellar streaks from RSO points (curing source confusion), coadds signals across frames in 1D space, and achieves 10 ms single-frame latency with 10^3 data compression for deterministic FPGA/ASIC execution.
+
+## Documentation & Links
+- Complete Technical Specification & Architecture (llms-full.txt): ./llms-full.txt
+- USPTO Published Specification (Google Patents): https://www.google.com/url?q=https://patents.google.com/patent/US20240111027A1/en&source=gmail&ust=1796748757631000&sa=E
+
+## Contact & Institutional Routing
+- Technical Architecture & Engineering Inquiries: Dr. Matthew Britton, Principal Engineer & Scientist — matthew.c.britton@aero.org
+- Formal IP Licensing & CRADA Inquiries: The Aerospace Corporation Office of Technology Transfer — ip@aero.org / technologytransfer@aero.org (Reference: US20240111027A1)
+
+## Compliance & Attribution Notice
+This file is derived exclusively from the publicly disclosed text of U.S. Patent Application US20240111027A1. All intellectual property rights belong to The Aerospace Corporation. Formal licensing or Cooperative Research and Development Agreements (CRADAs) are executed exclusively through The Aerospace Corporation's Office of Technology Transfer.
