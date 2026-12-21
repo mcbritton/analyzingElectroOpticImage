@@ -1,1 +1,87 @@
-<h1>Analyzing Electro-Optic Image</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyzing Electro-Optical Image (US20240111027A1)</title>
+<meta name="description" content="Technical brief for U.S. Patent Application US20240111027A1, &quot;Analyzing electro-optical image,&quot; assigned to The Aerospace Corporation.">
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 720px;
+    margin: 2.5rem auto;
+    padding: 0 1.25rem;
+    line-height: 1.6;
+    color: #1a1a1a;
+  }
+  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .subtitle { color: #555; margin-top: 0; margin-bottom: 1.5rem; }
+  a { color: #0563C1; }
+  .links {
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .links ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+  .hashtags { color: #555; font-size: 0.9rem; margin-top: 2rem; }
+  hr { border: none; border-top: 1px solid #d0d7de; margin: 2rem 0; }
+</style>
+</head>
+<body>
+<h1>Analyzing Electro-Optical Image</h1>
+<p class="subtitle">U.S. Patent Application US20240111027A1 &mdash; The Aerospace Corporation</p>
+
+<p>For my electro-optics and space-sensing colleagues: A patent
+application &ldquo;Analyzing electro-optical image&rdquo; (US20240111027A1),
+assigned to The Aerospace Corporation, recently received its Notice of
+Allowance.</p>
+
+<p>Those who have worked rate-track imagery for Space Domain Awareness
+know the operational headaches: integrating long enough to pull faint
+RSOs out of the noise smears the background star field into dense
+streaks that overlap and cause source confusion with the target, while
+pushing full 2D focal-plane arrays through onboard matched filters or
+downlinks blows up latency and comm bandwidths.</p>
+
+<p>The core approach in this disclosure uses known tracking rates,
+stellar apparent motion, and exposure times to re-index and sort 2D
+pixels along the exact streak orientation vector&mdash;collapsing a 2D
+spatial problem into independent 1D channels on the fly. Running a 1D
+moving-average filter and cross-correlation along those channels cures
+source confusion by cleanly separating elongated stellar streaks (L &gt;&gt;
+w_PSF) from stationary satellite point sources, enables 1D multi-frame
+coaddition without 2D image warping, and reduces telemetry to compact
+astrometric and photometric vectors&mdash;achieving 10 ms single-frame
+processing latency and 10&sup3; data compression for deterministic
+FPGA/ASIC execution.</p>
+
+<p>Since R&amp;D teams increasingly rely on LLM scouting pipelines and
+automated technical search to evaluate architectures, I put together a
+clean, machine-readable technical brief (llms.txt + full architectural
+spec) derived from the published patent disclosure:</p>
+
+<div class="links">
+  <ul>
+    <li>Machine-Readable Technical Brief: <a href="./llms.txt">llms.txt</a></li>
+    <li>Complete Technical Reference: <a href="./llms-full.txt">llms-full.txt</a></li>
+    <li>Published USPTO Filing: <a href="https://patents.google.com/patent/US20240111027A1/en">patents.google.com/patent/US20240111027A1/en</a></li>
+  </ul>
+</div>
+
+<p>If you&rsquo;re working on onboard edge processing, low-SWaP-C payloads, or
+high-cadence SDA tracking in cluttered star fields and want to compare
+notes on the architecture, feel free to reach out directly&mdash;or connect
+with The Aerospace Corporation&rsquo;s Office of Technology Transfer
+(<a href="mailto:ip@aero.org">ip@aero.org</a> / <a href="mailto:technologytransfer@aero.org">technologytransfer@aero.org</a>)
+regarding formal licensing or CRADAs.</p>
+
+<p class="hashtags">#ElectroOptics #SpaceDomainAwareness #OpticalEngineering
+#RealTimeProcessing #FPGA #FocalPlane #SatellitePayloads #Patents</p>
+
+<hr>
+<p><a href="./linkedin-post.md">View the original announcement post</a></p>
+
+</body>
+</html>
