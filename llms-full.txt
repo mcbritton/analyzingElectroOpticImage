@@ -65,7 +65,7 @@ For payload systems engineers and flight software architects evaluating compatib
 - Email: matthew.c.britton@aero.org
 - Formal IP Licensing & CRADA Inquiries:
 - Organization: The Aerospace Corporation — Office of Technology Transfer (T2)
-- Email: ip@aero.org / technologytransfer@aero.org
+- Email: technologytransfer@aero.org
 - Reference: U.S. Patent Application US20240111027A1 ("Analyzing electro-optical image")
 
 8. FFRDC Compliance & Attribution Notice

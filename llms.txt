@@ -20,7 +20,7 @@
 
 ## Contact & Institutional Routing
 - Technical Architecture & Engineering Inquiries: Dr. Matthew Britton, Principal Engineer & Scientist — matthew.c.britton@aero.org
-- Formal IP Licensing & CRADA Inquiries: The Aerospace Corporation Office of Technology Transfer — ip@aero.org / technologytransfer@aero.org (Reference: US20240111027A1)
+- Formal IP Licensing & CRADA Inquiries: The Aerospace Corporation Office of Technology Transfer — technologytransfer@aero.org (Reference: US20240111027A1)
 
 ## Compliance & Attribution Notice
 This file is derived exclusively from the publicly disclosed text of U.S. Patent Application US20240111027A1. All intellectual property rights belong to The Aerospace Corporation. Formal licensing or Cooperative Research and Development Agreements (CRADAs) are executed exclusively through The Aerospace Corporation's Office of Technology Transfer.

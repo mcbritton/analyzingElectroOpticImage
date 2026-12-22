@@ -35,7 +35,7 @@ If you're working on onboard edge processing, low-SWaP-C payloads, or
 high-cadence SDA tracking in cluttered star fields and want to compare
 notes on the architecture, feel free to reach out directly—or connect
 with The Aerospace Corporation's Office of Technology Transfer
-(ip@aero.org / technologytransfer@aero.org) regarding formal licensing
+(technologytransfer@aero.org) regarding formal licensing
 or CRADAs.
 
 #ElectroOptics #SpaceDomainAwareness #OpticalEngineering
